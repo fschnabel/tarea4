@@ -10,6 +10,8 @@
 
 Los resultados detallados se conservaron en [resultado-npm-test.txt](./resultado-npm-test.txt), [resultado-npm-lint.txt](./resultado-npm-lint.txt) y [resultado-npm-build.txt](./resultado-npm-build.txt).
 
+El cálculo de porcentajes, la métrica técnica de cobertura y los riesgos residuales se documentan en [metricas-evaluacion.md](./metricas-evaluacion.md); el informe bruto de cobertura está en [resultado-cobertura.txt](./resultado-cobertura.txt).
+
 ## Resultados por caso
 
 | Caso | Resultado |

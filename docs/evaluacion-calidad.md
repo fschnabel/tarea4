@@ -66,4 +66,4 @@ Los umbrales anteriores son didácticos y no son exigencias normativas de ISO/IE
 
 ## Estado de la decisión
 
-**Criterios de Fase A definidos antes de la implementación y de la ejecución.** En Fase C se aprobaron 12/12 casos automatizados (100 %), build y lint; no se observaron defectos abiertos en el alcance. Ver [reporte-pruebas.md](./reporte-pruebas.md). La decisión se limita a este alcance y no constituye una certificación ISO.
+**Criterios de Fase A definidos antes de la implementación y de la ejecución.** En Fase C se aprobaron 12/12 casos automatizados (100 %), build y lint; no se observaron defectos abiertos en el alcance. Los porcentajes, cobertura y riesgos residuales están calculados en [metricas-evaluacion.md](./metricas-evaluacion.md) y el detalle de pruebas está en [reporte-pruebas.md](./reporte-pruebas.md). La decisión se limita a este alcance y no constituye una certificación ISO.
