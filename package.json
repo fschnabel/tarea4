@@ -1,0 +1,21 @@
+{
+  "name": "gestor-tareas",
+  "version": "1.0.0",
+  "description": "Gestor local de tareas con persistencia JSON",
+  "main": "src/task-service.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node --check src/constants.js && node --check src/errors.js && node --check src/task-repository.js && node --check src/task-service.js && node --check src/cli.js",
+    "test": "node --test",
+    "lint": "eslint .",
+    "start": "node src/cli.js"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0"
+  }
+}

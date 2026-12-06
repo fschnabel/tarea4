@@ -2,7 +2,7 @@
 
 ## Producto y alcance
 
-**Producto objetivo de la evaluación (aún no implementado):** gestor local de tareas en Node.js, con interfaz de línea de comandos y módulo reutilizable; persistencia en archivo JSON. Cada tarea tendrá identificador, título, descripción, estado y marcas de tiempo. Los estados permitidos propuestos son `pending`, `in_progress` y `completed`.
+**Producto definido en Fase A y desarrollado en Fase B:** gestor local de tareas en Node.js, con interfaz de línea de comandos y módulo reutilizable; persistencia en archivo JSON. Cada tarea tiene identificador, título, descripción, estado y marcas de tiempo. Los estados permitidos son `pending`, `in_progress` y `completed`.
 
 La evaluación planificada considera creación, consulta, actualización de estado, eliminación, persistencia, validación y errores. Quedan fuera del alcance multiusuario, sincronización entre procesos, acceso remoto, copias de seguridad y recuperación automática de un archivo dañado.
 
@@ -66,4 +66,4 @@ Los umbrales anteriores son didácticos y no son exigencias normativas de ISO/IE
 
 ## Estado de la decisión
 
-**Fase A completada; pruebas no ejecutadas.** Los criterios de aceptación están definidos antes de la ejecución. La decisión de entrega queda pendiente hasta recopilar las evidencias previstas, calcular el porcentaje de aprobación y revisar defectos críticos/altos. No se debe interpretar esta planificación como aprobación del producto.
+**Criterios de Fase A definidos antes de la implementación y de la ejecución.** La validación técnica realizada durante la Fase B aprobó `npm run build`, 6/6 pruebas automatizadas y `npm run lint`. La evaluación formal de Fase C deberá recopilar evidencias, calcular el porcentaje de aprobación y revisar defectos críticos/altos; por ello, aún no se emite dictamen de entrega.
