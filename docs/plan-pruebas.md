@@ -28,7 +28,7 @@ npm test
 npm run lint
 ```
 
-La suite se ejecuta con `npm test`; los archivos de prueba son `test/task-service.test.js`, `test/task-recovery.test.js` y `test/cli.test.js`. Cada caso de abajo tiene un ID en el nombre de su prueba automatizada.
+La suite se ejecuta con `npm test`; los archivos de prueba son `tests/task-service.test.js`, `tests/task-recovery.test.js` y `tests/cli.test.js`. Cada caso de abajo tiene un ID en el nombre de su prueba automatizada.
 
 ## Riesgos y controles
 
@@ -62,17 +62,17 @@ Los umbrales son criterios didácticos del equipo; no son exigencias normativas 
 
 | ID | Tipo | Preparación y pasos resumidos | Resultado esperado | Automatización |
 |---|---|---|---|---|
-| CP-01 | Positivo | Crear tarea con título y descripción rodeados de espacios. | Campos recortados, ID/fechas presentes y estado inicial `pending`. | Sí: `task-service.test.js` |
-| CP-02 | Positivo | Crear dos tareas; consultar una por ID y listar todas. | Se devuelven exactamente la tarea solicitada y la lista completa. | Sí: `task-service.test.js` |
-| CP-03 | Positivo | Cambiar estado a cada valor permitido. | Se guarda y devuelve `in_progress`, `completed` y `pending`. | Sí: `task-service.test.js` |
-| CP-04 | Positivo | Eliminar una tarea existente y volver a listar. | Se devuelve la tarea eliminada y la lista queda vacía. | Sí: `task-service.test.js` |
-| CP-05 | Positivo | Crear tarea; crear servicio nuevo usando el mismo archivo. | La tarea completa se conserva tras reabrir el repositorio. | Sí: `task-service.test.js` |
-| CP-06 | Límite válido | Crear con título de 120 y descripción de 1000 caracteres. | Ambos valores se aceptan sin truncarse. | Sí: `task-service.test.js` |
-| CP-07 | Negativo/límite | Probar título vacío y de 121, descripción de 1001 y estado no permitido. Comparar JSON antes/después. | Cada entrada se rechaza con `ERR_INVALID_TASK_INPUT`; el archivo no cambia. | Sí: `task-service.test.js` |
-| CP-08 | Negativo | Consultar y eliminar un ID inexistente. | Ambas operaciones responden `ERR_TASK_NOT_FOUND`. | Sí: `task-service.test.js` |
-| CP-09 | Negativo | Leer archivo con JSON malformado y después una lista con esquema inválido. | Cada lectura informa `ERR_TASK_STORE_CORRUPT`. | Sí: `task-recovery.test.js` |
-| CP-10 | Recuperación | Crear tarea y guardar copia válida; corromper archivo, confirmar error y restaurar la copia. Consultar y crear otra tarea. | Tras la restauración, el servicio vuelve a operar y mantiene los datos. | Sí: `task-recovery.test.js` |
-| CP-11 | Positivo CLI | Ejecutar `add`, `list`, `status`, `show`, `delete` y `list` en almacenamiento aislado. | Cada comando devuelve código 0 y datos/estado esperados; al final la lista está vacía. | Sí: `cli.test.js` |
-| CP-12 | Negativo + interacción CLI | Ejecutar `help` y después `add` con título en blanco. | Ayuda enumera comandos/estados; entrada inválida muestra error y código 1. | Sí: `cli.test.js` |
+| CP-01 | Positivo | Crear tarea con título y descripción rodeados de espacios. | Campos recortados, ID/fechas presentes y estado inicial `pending`. | Sí: `tests/task-service.test.js` |
+| CP-02 | Positivo | Crear dos tareas; consultar una por ID y listar todas. | Se devuelven exactamente la tarea solicitada y la lista completa. | Sí: `tests/task-service.test.js` |
+| CP-03 | Positivo | Cambiar estado a cada valor permitido. | Se guarda y devuelve `in_progress`, `completed` y `pending`. | Sí: `tests/task-service.test.js` |
+| CP-04 | Positivo | Eliminar una tarea existente y volver a listar. | Se devuelve la tarea eliminada y la lista queda vacía. | Sí: `tests/task-service.test.js` |
+| CP-05 | Positivo | Crear tarea; crear servicio nuevo usando el mismo archivo. | La tarea completa se conserva tras reabrir el repositorio. | Sí: `tests/task-service.test.js` |
+| CP-06 | Límite válido | Crear con título de 120 y descripción de 1000 caracteres. | Ambos valores se aceptan sin truncarse. | Sí: `tests/task-service.test.js` |
+| CP-07 | Negativo/límite | Probar título vacío y de 121, descripción de 1001 y estado no permitido. Comparar JSON antes/después. | Cada entrada se rechaza con `ERR_INVALID_TASK_INPUT`; el archivo no cambia. | Sí: `tests/task-service.test.js` |
+| CP-08 | Negativo | Consultar y eliminar un ID inexistente. | Ambas operaciones responden `ERR_TASK_NOT_FOUND`. | Sí: `tests/task-service.test.js` |
+| CP-09 | Negativo | Leer archivo con JSON malformado y después una lista con esquema inválido. | Cada lectura informa `ERR_TASK_STORE_CORRUPT`. | Sí: `tests/task-recovery.test.js` |
+| CP-10 | Recuperación | Crear tarea y guardar copia válida; corromper archivo, confirmar error y restaurar la copia. Consultar y crear otra tarea. | Tras la restauración, el servicio vuelve a operar y mantiene los datos. | Sí: `tests/task-recovery.test.js` |
+| CP-11 | Positivo CLI | Ejecutar `add`, `list`, `status`, `show`, `delete` y `list` en almacenamiento aislado. | Cada comando devuelve código 0 y datos/estado esperados; al final la lista está vacía. | Sí: `tests/cli.test.js` |
+| CP-12 | Negativo + interacción CLI | Ejecutar `help` y después `add` con título en blanco. | Ayuda enumera comandos/estados; entrada inválida muestra error y código 1. | Sí: `tests/cli.test.js` |
 
 Se diseñaron 12 casos: seis positivos (CP-01 a CP-05 y CP-11), cinco negativos o de límite (CP-06 a CP-09 y CP-12) y uno de recuperación (CP-10). Los 12 se automatizan, superando el mínimo de cinco.

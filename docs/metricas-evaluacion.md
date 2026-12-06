@@ -67,3 +67,5 @@ El resumen del runner para **todos** los archivos (producción y pruebas) es 93.
 ## Decisión de la Fase D
 
 Los indicadores cuantitativos son favorables dentro del alcance definido, pero la cobertura incompleta y los riesgos locales/de concurrencia impiden interpretar el 100 % de aprobación como garantía general de calidad o seguridad. Los umbrales son didácticos y no representan certificación ni exigencia normativa ISO.
+
+El dictamen de entrega y las mejoras priorizadas se encuentran en [dictamen-entrega.md](./dictamen-entrega.md).

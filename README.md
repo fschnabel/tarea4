@@ -20,6 +20,12 @@ npm run lint
 
 `build` comprueba la sintaxis de los módulos; `test` ejecuta las pruebas con el runner integrado de Node.js; `lint` revisa el código con ESLint.
 
+## Estructura
+
+- `src/`: CLI, servicio, repositorio, constantes y errores.
+- `tests/`: pruebas del servicio, la CLI y la recuperación del JSON.
+- `docs/`: fases de evaluación, dictamen y evidencias de ejecución.
+
 ## Uso de la CLI
 
 ```powershell
@@ -58,4 +64,4 @@ tasks.updateTaskStatus(task.id, "completed");
 
 Los errores de entrada tienen código `ERR_INVALID_TASK_INPUT`; las tareas inexistentes, `ERR_TASK_NOT_FOUND`; los datos corruptos, `ERR_TASK_STORE_CORRUPT`; y los fallos de lectura/escritura del archivo, `ERR_TASK_STORE`. El producto es local y no implementa autenticación ni coordinación entre procesos.
 
-La Fase A está documentada en [docs/evaluacion-calidad.md](docs/evaluacion-calidad.md).
+La evaluación está documentada por fases en [docs/evaluacion-calidad.md](docs/evaluacion-calidad.md), [docs/plan-pruebas.md](docs/plan-pruebas.md), [docs/reporte-pruebas.md](docs/reporte-pruebas.md), [docs/metricas-evaluacion.md](docs/metricas-evaluacion.md) y [docs/dictamen-entrega.md](docs/dictamen-entrega.md).

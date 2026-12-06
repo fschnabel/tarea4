@@ -13,7 +13,7 @@ function makeService(t) {
   return { service: new TaskService(new TaskRepository(storageFile)), storageFile };
 }
 
-test("CP-09: informa JSON malformado y registros con esquema inválido", (t) => {
+test("CP-09: rechaza JSON malformado y registros con esquema inválido", (t) => {
   const { service, storageFile } = makeService(t);
 
   service.getTasks();

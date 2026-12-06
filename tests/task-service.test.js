@@ -13,7 +13,7 @@ function makeService(t) {
   return { service: new TaskService(new TaskRepository(storageFile)), storageFile };
 }
 
-test("CP-01: crea una tarea válida con estado inicial y campos normalizados", (t) => {
+test("CP-01: crea tarea válida con estado inicial y campos normalizados", (t) => {
   const { service } = makeService(t);
   const task = service.createTask({ title: "  Preparar entrega  ", description: " Revisar criterios " });
 

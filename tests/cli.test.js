@@ -20,7 +20,7 @@ function runCli(storageFile, ...args) {
   });
 }
 
-test("CP-11: la CLI permite crear, listar, actualizar, consultar y eliminar", (t) => {
+test("CP-11: la CLI ejecuta el flujo CRUD completo", (t) => {
   const storageFile = makeStorage(t);
   const added = runCli(storageFile, "add", "Comprar leche", "Sin lactosa");
   assert.equal(added.status, 0, added.stderr);

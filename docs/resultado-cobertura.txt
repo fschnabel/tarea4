@@ -3,76 +3,76 @@
 > node --test --experimental-test-coverage
 
 TAP version 13
-# Subtest: CP-11: la CLI permite crear, listar, actualizar, consultar y eliminar
-ok 1 - CP-11: la CLI permite crear, listar, actualizar, consultar y eliminar
+# Subtest: CP-11: la CLI ejecuta el flujo CRUD completo
+ok 1 - CP-11: la CLI ejecuta el flujo CRUD completo
   ---
-  duration_ms: 878.364
+  duration_ms: 1061.8789
   type: 'test'
   ...
 # Subtest: CP-12: la CLI muestra ayuda y comunica datos inválidos con error
 ok 2 - CP-12: la CLI muestra ayuda y comunica datos inválidos con error
   ---
-  duration_ms: 250.0464
+  duration_ms: 301.7898
   type: 'test'
   ...
-# Subtest: CP-09: informa JSON malformado y registros con esquema inválido
-ok 3 - CP-09: informa JSON malformado y registros con esquema inválido
+# Subtest: CP-09: rechaza JSON malformado y registros con esquema inválido
+ok 3 - CP-09: rechaza JSON malformado y registros con esquema inválido
   ---
-  duration_ms: 8.5011
+  duration_ms: 11.8325
   type: 'test'
   ...
 # Subtest: CP-10: recupera el servicio después de restaurar una copia JSON válida
 ok 4 - CP-10: recupera el servicio después de restaurar una copia JSON válida
   ---
-  duration_ms: 8.1871
+  duration_ms: 7.5359
   type: 'test'
   ...
-# Subtest: CP-01: crea una tarea válida con estado inicial y campos normalizados
-ok 5 - CP-01: crea una tarea válida con estado inicial y campos normalizados
+# Subtest: CP-01: crea tarea válida con estado inicial y campos normalizados
+ok 5 - CP-01: crea tarea válida con estado inicial y campos normalizados
   ---
-  duration_ms: 7.6709
+  duration_ms: 54.8191
   type: 'test'
   ...
 # Subtest: CP-02: consulta una tarea individual y lista todas las tareas
 ok 6 - CP-02: consulta una tarea individual y lista todas las tareas
   ---
-  duration_ms: 6.6445
+  duration_ms: 5.8149
   type: 'test'
   ...
 # Subtest: CP-03: actualiza el estado a los valores permitidos
 ok 7 - CP-03: actualiza el estado a los valores permitidos
   ---
-  duration_ms: 6.3974
+  duration_ms: 9.1213
   type: 'test'
   ...
 # Subtest: CP-04: elimina una tarea existente y deja la lista vacía
 ok 8 - CP-04: elimina una tarea existente y deja la lista vacía
   ---
-  duration_ms: 6.3637
+  duration_ms: 4.2557
   type: 'test'
   ...
 # Subtest: CP-05: conserva tareas al crear un nuevo servicio sobre el mismo archivo
 ok 9 - CP-05: conserva tareas al crear un nuevo servicio sobre el mismo archivo
   ---
-  duration_ms: 3.8232
+  duration_ms: 2.7815
   type: 'test'
   ...
 # Subtest: CP-06: acepta los límites máximos de título y descripción
 ok 10 - CP-06: acepta los límites máximos de título y descripción
   ---
-  duration_ms: 3.4067
+  duration_ms: 2.5161
   type: 'test'
   ...
 # Subtest: CP-07: rechaza entradas inválidas y no modifica el almacenamiento
 ok 11 - CP-07: rechaza entradas inválidas y no modifica el almacenamiento
   ---
-  duration_ms: 3.7057
+  duration_ms: 3.1376
   type: 'test'
   ...
 # Subtest: CP-08: informa si se consulta o elimina una tarea inexistente
 ok 12 - CP-08: informa si se consulta o elimina una tarea inexistente
   ---
-  duration_ms: 2.8132
+  duration_ms: 4.1449
   type: 'test'
   ...
 1..12
@@ -83,22 +83,22 @@ ok 12 - CP-08: informa si se consulta o elimina una tarea inexistente
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1263.0902
+# duration_ms 1557.8055
 # start of coverage report
 # -------------------------------------------------------------------------------
 # file                   | line % | branch % | funcs % | uncovered lines
 # -------------------------------------------------------------------------------
-# src                    |        |          |         | 
+# src                    |        |          |         |
 #  cli.js                |  91.57 |    50.00 |  100.00 | 18-19 44-45 64 77-78
-#  constants.js          | 100.00 |   100.00 |  100.00 | 
+#  constants.js          | 100.00 |   100.00 |  100.00 |
 #  errors.js             |  95.24 |   100.00 |   80.00 | 32-33
 #  task-repository.js    |  80.85 |    84.62 |  100.00 | 28-29 43-44 71-82 89-90
 #  task-service.js       |  91.67 |    86.21 |  100.00 | 7-8 13-14 29-30 74-75
-# test                   |        |          |         | 
-#  cli.test.js           | 100.00 |   100.00 |  100.00 | 
-#  task-recovery.test.js | 100.00 |   100.00 |  100.00 | 
-#  task-service.test.js  | 100.00 |   100.00 |  100.00 | 
+# tests                  |        |          |         |
+#  cli.test.js           | 100.00 |   100.00 |  100.00 |
+#  task-recovery.test.js | 100.00 |   100.00 |  100.00 |
+#  task-service.test.js  | 100.00 |   100.00 |  100.00 |
 # -------------------------------------------------------------------------------
-# all files              |  93.11 |    87.50 |   98.25 | 
+# all files              |  93.11 |    87.50 |   98.25 |
 # -------------------------------------------------------------------------------
 # end of coverage report
