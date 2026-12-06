@@ -1,0 +1,4 @@
+
+> gestor-tareas@1.0.0 build
+> node --check src/constants.js && node --check src/errors.js && node --check src/task-repository.js && node --check src/task-service.js && node --check src/cli.js
+

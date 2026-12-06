@@ -3,48 +3,84 @@
 > node --test
 
 TAP version 13
-# Subtest: la CLI permite crear, listar, actualizar, consultar y eliminar tareas
-ok 1 - la CLI permite crear, listar, actualizar, consultar y eliminar tareas
+# Subtest: CP-11: la CLI permite crear, listar, actualizar, consultar y eliminar
+ok 1 - CP-11: la CLI permite crear, listar, actualizar, consultar y eliminar
   ---
-  duration_ms: 555.0558
+  duration_ms: 788.3633
   type: 'test'
   ...
-# Subtest: la CLI muestra ayuda y reporta errores con código de salida no cero
-ok 2 - la CLI muestra ayuda y reporta errores con código de salida no cero
+# Subtest: CP-12: la CLI muestra ayuda y comunica datos inválidos con error
+ok 2 - CP-12: la CLI muestra ayuda y comunica datos inválidos con error
   ---
-  duration_ms: 146.7288
+  duration_ms: 246.2554
   type: 'test'
   ...
-# Subtest: crea, consulta, actualiza el estado y elimina una tarea
-ok 3 - crea, consulta, actualiza el estado y elimina una tarea
+# Subtest: CP-09: informa JSON malformado y registros con esquema inválido
+ok 3 - CP-09: informa JSON malformado y registros con esquema inválido
   ---
-  duration_ms: 13.1922
+  duration_ms: 9.5323
   type: 'test'
   ...
-# Subtest: conserva tareas al crear un nuevo servicio sobre el mismo archivo
-ok 4 - conserva tareas al crear un nuevo servicio sobre el mismo archivo
+# Subtest: CP-10: recupera el servicio después de restaurar una copia JSON válida
+ok 4 - CP-10: recupera el servicio después de restaurar una copia JSON válida
   ---
-  duration_ms: 50.3157
+  duration_ms: 15.1858
   type: 'test'
   ...
-# Subtest: rechaza datos inválidos sin modificar el almacenamiento
-ok 5 - rechaza datos inválidos sin modificar el almacenamiento
+# Subtest: CP-01: crea una tarea válida con estado inicial y campos normalizados
+ok 5 - CP-01: crea una tarea válida con estado inicial y campos normalizados
   ---
-  duration_ms: 7.3618
+  duration_ms: 12.5431
   type: 'test'
   ...
-# Subtest: comunica IDs inexistentes y almacenamiento JSON corrupto
-ok 6 - comunica IDs inexistentes y almacenamiento JSON corrupto
+# Subtest: CP-02: consulta una tarea individual y lista todas las tareas
+ok 6 - CP-02: consulta una tarea individual y lista todas las tareas
   ---
-  duration_ms: 5.3491
+  duration_ms: 12.8192
   type: 'test'
   ...
-1..6
-# tests 6
+# Subtest: CP-03: actualiza el estado a los valores permitidos
+ok 7 - CP-03: actualiza el estado a los valores permitidos
+  ---
+  duration_ms: 11.2744
+  type: 'test'
+  ...
+# Subtest: CP-04: elimina una tarea existente y deja la lista vacía
+ok 8 - CP-04: elimina una tarea existente y deja la lista vacía
+  ---
+  duration_ms: 10.2831
+  type: 'test'
+  ...
+# Subtest: CP-05: conserva tareas al crear un nuevo servicio sobre el mismo archivo
+ok 9 - CP-05: conserva tareas al crear un nuevo servicio sobre el mismo archivo
+  ---
+  duration_ms: 4.9283
+  type: 'test'
+  ...
+# Subtest: CP-06: acepta los límites máximos de título y descripción
+ok 10 - CP-06: acepta los límites máximos de título y descripción
+  ---
+  duration_ms: 4.9592
+  type: 'test'
+  ...
+# Subtest: CP-07: rechaza entradas inválidas y no modifica el almacenamiento
+ok 11 - CP-07: rechaza entradas inválidas y no modifica el almacenamiento
+  ---
+  duration_ms: 5.7736
+  type: 'test'
+  ...
+# Subtest: CP-08: informa si se consulta o elimina una tarea inexistente
+ok 12 - CP-08: informa si se consulta o elimina una tarea inexistente
+  ---
+  duration_ms: 6.3878
+  type: 'test'
+  ...
+1..12
+# tests 12
 # suites 0
-# pass 6
+# pass 12
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 814.6422
+# duration_ms 1322.2418

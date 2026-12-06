@@ -20,20 +20,34 @@ function runCli(storageFile, ...args) {
   });
 }
 
-test("la CLI permite crear, listar, actualizar, consultar y eliminar tareas", (t) => {
+test("CP-11: la CLI permite crear, listar, actualizar, consultar y eliminar", (t) => {
   const storageFile = makeStorage(t);
   const added = runCli(storageFile, "add", "Comprar leche", "Sin lactosa");
   assert.equal(added.status, 0, added.stderr);
   const task = JSON.parse(added.stdout);
 
-  assert.equal(JSON.parse(runCli(storageFile, "list").stdout)[0].id, task.id);
-  assert.equal(JSON.parse(runCli(storageFile, "status", task.id, "in_progress").stdout).status, "in_progress");
-  assert.equal(JSON.parse(runCli(storageFile, "show", task.id).stdout).title, "Comprar leche");
-  assert.equal(JSON.parse(runCli(storageFile, "delete", task.id).stdout).id, task.id);
-  assert.deepEqual(JSON.parse(runCli(storageFile, "list").stdout), []);
+  const listed = runCli(storageFile, "list");
+  assert.equal(listed.status, 0, listed.stderr);
+  assert.equal(JSON.parse(listed.stdout)[0].id, task.id);
+
+  const updated = runCli(storageFile, "status", task.id, "in_progress");
+  assert.equal(updated.status, 0, updated.stderr);
+  assert.equal(JSON.parse(updated.stdout).status, "in_progress");
+
+  const shown = runCli(storageFile, "show", task.id);
+  assert.equal(shown.status, 0, shown.stderr);
+  assert.equal(JSON.parse(shown.stdout).title, "Comprar leche");
+
+  const deleted = runCli(storageFile, "delete", task.id);
+  assert.equal(deleted.status, 0, deleted.stderr);
+  assert.equal(JSON.parse(deleted.stdout).id, task.id);
+
+  const emptyList = runCli(storageFile, "list");
+  assert.equal(emptyList.status, 0, emptyList.stderr);
+  assert.deepEqual(JSON.parse(emptyList.stdout), []);
 });
 
-test("la CLI muestra ayuda y reporta errores con código de salida no cero", (t) => {
+test("CP-12: la CLI muestra ayuda y comunica datos inválidos con error", (t) => {
   const storageFile = makeStorage(t);
   const help = runCli(storageFile, "help");
   assert.equal(help.status, 0);

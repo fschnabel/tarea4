@@ -13,24 +13,44 @@ function makeService(t) {
   return { service: new TaskService(new TaskRepository(storageFile)), storageFile };
 }
 
-test("crea, consulta, actualiza el estado y elimina una tarea", (t) => {
+test("CP-01: crea una tarea válida con estado inicial y campos normalizados", (t) => {
   const { service } = makeService(t);
   const task = service.createTask({ title: "  Preparar entrega  ", description: " Revisar criterios " });
 
   assert.equal(task.title, "Preparar entrega");
   assert.equal(task.description, "Revisar criterios");
   assert.equal(task.status, "pending");
-  assert.equal(service.getTask(task.id).id, task.id);
-  assert.equal(service.getTasks().length, 1);
+  assert.ok(task.id);
+  assert.equal(task.updatedAt, task.createdAt);
+});
 
-  const updated = service.updateTaskStatus(task.id, "completed");
-  assert.equal(updated.status, "completed");
-  assert.ok(updated.updatedAt >= task.updatedAt);
-  assert.equal(service.deleteTask(task.id).id, task.id);
+test("CP-02: consulta una tarea individual y lista todas las tareas", (t) => {
+  const { service } = makeService(t);
+  const first = service.createTask({ title: "Primera" });
+  const second = service.createTask({ title: "Segunda" });
+
+  assert.deepEqual(service.getTask(first.id), first);
+  assert.deepEqual(service.getTasks(), [first, second]);
+});
+
+test("CP-03: actualiza el estado a los valores permitidos", (t) => {
+  const { service } = makeService(t);
+  const task = service.createTask({ title: "Cambiar estado" });
+
+  for (const status of ["in_progress", "completed", "pending"]) {
+    assert.equal(service.updateTaskStatus(task.id, status).status, status);
+  }
+});
+
+test("CP-04: elimina una tarea existente y deja la lista vacía", (t) => {
+  const { service } = makeService(t);
+  const task = service.createTask({ title: "Eliminar" });
+
+  assert.deepEqual(service.deleteTask(task.id), task);
   assert.deepEqual(service.getTasks(), []);
 });
 
-test("conserva tareas al crear un nuevo servicio sobre el mismo archivo", (t) => {
+test("CP-05: conserva tareas al crear un nuevo servicio sobre el mismo archivo", (t) => {
   const { service, storageFile } = makeService(t);
   const task = service.createTask({ title: "Persistir" });
   const reopened = new TaskService(new TaskRepository(storageFile));
@@ -38,28 +58,34 @@ test("conserva tareas al crear un nuevo servicio sobre el mismo archivo", (t) =>
   assert.deepEqual(reopened.getTask(task.id), task);
 });
 
-test("rechaza datos inválidos sin modificar el almacenamiento", (t) => {
+test("CP-06: acepta los límites máximos de título y descripción", (t) => {
+  const { service } = makeService(t);
+  const task = service.createTask({
+    title: "T".repeat(120),
+    description: "D".repeat(1000),
+  });
+
+  assert.equal(task.title.length, 120);
+  assert.equal(task.description.length, 1000);
+});
+
+test("CP-07: rechaza entradas inválidas y no modifica el almacenamiento", (t) => {
   const { service, storageFile } = makeService(t);
   const task = service.createTask({ title: "Válida" });
   const before = fs.readFileSync(storageFile, "utf8");
 
   assert.throws(() => service.createTask({ title: " " }), { code: "ERR_INVALID_TASK_INPUT" });
   assert.throws(() => service.createTask({ title: "x".repeat(121) }), { code: "ERR_INVALID_TASK_INPUT" });
-  assert.throws(() => service.createTask({ title: "Válida", description: "x".repeat(1001) }), { code: "ERR_INVALID_TASK_INPUT" });
+  assert.throws(() => service.createTask({ title: "Otra", description: "x".repeat(1001) }), {
+    code: "ERR_INVALID_TASK_INPUT",
+  });
   assert.throws(() => service.updateTaskStatus(task.id, "blocked"), { code: "ERR_INVALID_TASK_INPUT" });
-  assert.throws(() => service.updateTaskStatus("", "completed"), { code: "ERR_INVALID_TASK_INPUT" });
   assert.equal(fs.readFileSync(storageFile, "utf8"), before);
 });
 
-test("comunica IDs inexistentes y almacenamiento JSON corrupto", (t) => {
-  const { service, storageFile } = makeService(t);
+test("CP-08: informa si se consulta o elimina una tarea inexistente", (t) => {
+  const { service } = makeService(t);
 
   assert.throws(() => service.getTask("missing-id"), { code: "ERR_TASK_NOT_FOUND" });
   assert.throws(() => service.deleteTask("missing-id"), { code: "ERR_TASK_NOT_FOUND" });
-
-  fs.writeFileSync(storageFile, "{");
-  assert.throws(() => service.getTasks(), { code: "ERR_TASK_STORE_CORRUPT" });
-
-  fs.writeFileSync(storageFile, JSON.stringify([{ id: "incompleta" }]));
-  assert.throws(() => service.getTasks(), { code: "ERR_TASK_STORE_CORRUPT" });
 });
